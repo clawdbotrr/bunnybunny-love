@@ -1,184 +1,92 @@
-import { useState } from 'react';
-import { PageShell } from '../components/PageShell';
-import { RibbonTag } from '../components/RibbonTag';
-import { SoftButton } from '../components/SoftButton';
-import { SurfaceCard } from '../components/SurfaceCard';
-import { systemCopy, whisperCopy } from '../content';
-import { DreamSynthPanel } from '../features/dreamSynth';
-import { useAuthActions, useAuthSession } from '../features/auth';
-import { ApiError } from '../lib/api/client';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { getDreamSynth } from '../audio/DreamSynth';
+import { whisperCopy } from '../content';
+import { useAuthSession } from '../features/auth';
+import { WhisperParticleCanvas } from '../features/whisper/WhisperParticleCanvas';
+import { useHandTracker } from '../features/whisper/useHandTracker';
 import { useAppStore } from '../store/useAppStore';
-import { useLyricSubmit } from '../features/whisper/useLyricSubmit';
-import { useDemoSubmit } from '../features/whisper/useDemoSubmit';
 
 export function WhisperPage() {
-  const [title, setTitle] = useState('');
-  const [lyricText, setLyricText] = useState('');
-  const [feedback, setFeedback] = useState('');
-  const { authRole, canPersistEntries, guestPlayPreview } = useAuthSession();
-  const { previewGuestSave } = useAuthActions();
+  const { authRole, canPersistEntries } = useAuthSession();
   const todayCheckedIn = useAppStore((state) => state.todayCheckedIn);
-  const themeMode = useAppStore((state) => state.themeMode);
-  const archiveRecords = useAppStore((state) => state.archiveRecords);
-  const pushFeedback = useAppStore((state) => state.pushFeedback);
-  const { submitLyric } = useLyricSubmit();
-  const { submitDemo } = useDemoSubmit();
-  const availableLyrics = archiveRecords.filter((record) => record.entryType === 'lyric').map((record) => ({ id: record.id, title: record.title }));
+  const dreamSynth = useMemo(() => getDreamSynth(), []);
+  const { videoRef, handState, isTracking, isLoading, error, startTracking, stopTracking } = useHandTracker();
+  const handStateRef = useRef(handState);
+  const [isAwake, setIsAwake] = useState(false);
 
-  const handleLyricSave = async () => {
-    if (!lyricText.trim()) {
-      setFeedback(whisperCopy.saveFailed);
+  handStateRef.current = handState;
+
+  useEffect(() => {
+    if (!isAwake) {
       return;
     }
 
-    if (!canPersistEntries) {
-      previewGuestSave('lyric');
-      setFeedback(whisperCopy.guestPlayedMessage);
-      return;
-    }
+    let frameId = 0;
 
-    try {
-      const entry = await submitLyric({
-        title,
-        lyricText,
-        themeVariant: themeMode,
-        isMidnight: themeMode === 'midnight',
-      });
+    const tick = () => {
+      const latest = handStateRef.current;
 
-      if (entry) {
-        setFeedback(systemCopy.feedback.lyricSaveSuccess);
-        pushFeedback({
-          message: systemCopy.feedback.lyricSaveSuccess,
-          tone: 'success',
-        });
-        setTitle('');
-        setLyricText('');
-      }
-    } catch (error) {
-      if (error instanceof ApiError && error.code === 'entry_already_exists') {
-        setFeedback(whisperCopy.saveAlreadyDone);
-        pushFeedback({
-          message: whisperCopy.saveAlreadyDone,
-          tone: 'info',
-        });
-        return;
+      if (latest.hasHand) {
+        dreamSynth.updateFilter(latest.yRatio);
+
+        if (latest.pinchStarted) {
+          dreamSynth.triggerNote(latest.xRatio);
+        }
       }
 
-      if (error instanceof ApiError && error.code === 'session_required') {
-        setFeedback(systemCopy.status.sessionRequired);
-        pushFeedback({
-          message: systemCopy.status.sessionRequired,
-          tone: 'error',
-        });
-        return;
-      }
+      frameId = requestAnimationFrame(tick);
+    };
 
-      setFeedback(systemCopy.feedback.lyricSaveFailed);
-      pushFeedback({
-        message: systemCopy.feedback.lyricSaveFailed,
-        tone: 'error',
-      });
-    }
+    frameId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      dreamSynth.stopAll();
+    };
+  }, [dreamSynth, isAwake]);
+
+  useEffect(() => {
+    return () => {
+      void stopTracking();
+    };
+  }, [stopTracking]);
+
+  const handleWake = async () => {
+    await dreamSynth.init();
+    await startTracking();
+    setIsAwake(true);
   };
 
+  const cameraStatus = error
+    ? whisperCopy.cameraError
+    : isLoading
+      ? whisperCopy.cameraStarting
+      : isTracking
+        ? whisperCopy.cameraLive
+        : whisperCopy.cameraLazyReady;
+  const synthStatus = isAwake ? whisperCopy.wakeSynthReady : whisperCopy.wakeSynthLabel;
+
   return (
-    <PageShell
-      eyebrow={whisperCopy.eyebrow}
-      title={whisperCopy.title}
-      description={whisperCopy.description}
-    >
-      <div className="page-shell__cluster">
-        <RibbonTag tone="muted">{whisperCopy.inputPrompt}</RibbonTag>
-        <RibbonTag>{whisperCopy.roleMode[authRole]}</RibbonTag>
+    <section className="whisper-stage">
+      <WhisperParticleCanvas />
+      <video ref={videoRef} className="whisper-stage__video" muted playsInline />
+
+      <div className="whisper-stage__overlay">
+        <p className="whisper-stage__eyebrow">{whisperCopy.eyebrow}</p>
+        <h1>{whisperCopy.title}</h1>
+        <p>{whisperCopy.description}</p>
+        <button className="whisper-stage__wake" type="button" onClick={() => void handleWake()}>
+          {whisperCopy.wakeSynthLabel}
+        </button>
       </div>
 
-      <div className="page-cards page-cards--two">
-        {whisperCopy.entryCards.map((card) => (
-          <SurfaceCard
-            key={card.entryType}
-            variant={card.entryType === 'lyric' ? 'gift' : 'glow'}
-            className={card.state === 'locked' || (todayCheckedIn && card.entryType === 'demo') ? 'surface-card--locked' : ''}
-          >
-            <div className="stack-row">
-              <RibbonTag tone={card.state === 'locked' || (todayCheckedIn && card.entryType === 'demo') ? 'locked' : 'accent'}>
-                {card.state === 'locked' || (todayCheckedIn && card.entryType === 'demo') ? whisperCopy.lockedMessage : card.title}
-              </RibbonTag>
-            </div>
-
-            <h2>{card.title}</h2>
-            <p>{card.description}</p>
-
-            {card.entryType === 'lyric' ? (
-              <div className="lyric-form">
-                <label className="unlock-field">
-                  <span>{whisperCopy.titleInputLabel}</span>
-                  <input value={title} onChange={(event) => setTitle(event.target.value)} />
-                </label>
-                <label className="unlock-field">
-                  <span>{whisperCopy.lyricInputLabel}</span>
-                  <textarea value={lyricText} onChange={(event) => setLyricText(event.target.value)} rows={6} />
-                </label>
-                <SoftButton variant="primary" onClick={handleLyricSave} disabled={todayCheckedIn && canPersistEntries}>
-                  {card.actionLabel}
-                </SoftButton>
-              </div>
-            ) : (
-              <DreamSynthPanel
-                theme={themeMode}
-                todayCheckedIn={todayCheckedIn}
-                availableLyrics={availableLyrics}
-                onSaveDemo={async ({ title: demoTitle, demoParams, linkedLyricId }) => {
-                  try {
-                    await submitDemo({
-                      title: demoTitle,
-                      demoParams,
-                      linkedLyricId,
-                      themeVariant: themeMode,
-                      isMidnight: themeMode === 'midnight',
-                    });
-                    setFeedback(systemCopy.feedback.demoSaveSuccess);
-                    pushFeedback({
-                      message: systemCopy.feedback.demoSaveSuccess,
-                      tone: 'success',
-                    });
-                  } catch (error) {
-                    if (error instanceof ApiError && error.code === 'entry_already_exists') {
-                      setFeedback(whisperCopy.saveAlreadyDone);
-                      pushFeedback({
-                        message: whisperCopy.saveAlreadyDone,
-                        tone: 'info',
-                      });
-                      return;
-                    }
-
-                    if (error instanceof ApiError && error.code === 'session_required') {
-                      setFeedback(systemCopy.status.sessionRequired);
-                      pushFeedback({
-                        message: systemCopy.status.sessionRequired,
-                        tone: 'error',
-                      });
-                      return;
-                    }
-
-                    setFeedback(systemCopy.feedback.demoSaveFailed);
-                    pushFeedback({
-                      message: systemCopy.feedback.demoSaveFailed,
-                      tone: 'error',
-                    });
-                  }
-                }}
-              />
-            )}
-          </SurfaceCard>
-        ))}
+      <div className="whisper-stage__status">
+        <span>{synthStatus}</span>
+        <span>{cameraStatus}</span>
+        <span>{whisperCopy.pinchReady}</span>
+        <span>{whisperCopy.roleMode[authRole]}</span>
+        <span>{todayCheckedIn && canPersistEntries ? whisperCopy.lockedMessage : `${whisperCopy.touchReady} / ${whisperCopy.cameraLazyReady}`}</span>
       </div>
-
-      <SurfaceCard as="section" variant="panel" className="note-panel">
-        <RibbonTag tone="muted">
-          {feedback || guestPlayPreview ? whisperCopy.previewTitle : whisperCopy.guestPlayedMessage}
-        </RibbonTag>
-        <p>{feedback || guestPlayPreview?.message || whisperCopy.lockedMessage}</p>
-      </SurfaceCard>
-    </PageShell>
+    </section>
   );
 }

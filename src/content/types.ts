@@ -85,6 +85,12 @@ export interface WhisperCopy {
   touchModeLabel: string;
   cameraModeLabel: string;
   cameraLoading: string;
+  wakeSynthLabel: string;
+  wakeSynthReady: string;
+  cameraStarting: string;
+  cameraLive: string;
+  cameraError: string;
+  pinchReady: string;
   recordLabel: string;
   playLabel: string;
   stopLabel: string;

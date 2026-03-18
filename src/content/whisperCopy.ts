@@ -2,9 +2,9 @@ import type { WhisperCopy } from './types';
 
 export const whisperCopy: WhisperCopy = {
   eyebrow: 'whisper',
-  title: 'whisper',
-  description: 'Choose one soft way to catch what is humming before it drifts away again.',
-  inputPrompt: "what's humming in your head?",
+  title: 'whisper field',
+  description: 'A full-screen particle instrument drifting in violet space, waiting for motion and sound.',
+  inputPrompt: 'touch, move, and let the field answer back',
   entryCards: [
     {
       entryType: 'lyric',
@@ -45,6 +45,12 @@ export const whisperCopy: WhisperCopy = {
   touchModeLabel: 'touch',
   cameraModeLabel: 'camera',
   cameraLoading: 'camera mode loading...',
+  wakeSynthLabel: 'tap to wake the synth',
+  wakeSynthReady: 'synth awake',
+  cameraStarting: 'camera is waking up...',
+  cameraLive: 'camera listening',
+  cameraError: 'camera could not wake just now',
+  pinchReady: 'pinch to trigger notes',
   recordLabel: 'record',
   playLabel: 'play',
   stopLabel: 'stop',

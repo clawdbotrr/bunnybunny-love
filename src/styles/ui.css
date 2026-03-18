@@ -28,6 +28,35 @@ body::after {
   padding: 20px;
 }
 
+.app-nav {
+  position: relative;
+  z-index: 10;
+}
+
+.app-shell--immersive {
+  padding: 0;
+}
+
+.app-shell--immersive .feedback-stack {
+  top: 96px;
+}
+
+.app-nav--floating {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.app-nav--floating .main-nav {
+  pointer-events: auto;
+  background: color-mix(in srgb, var(--color-surface) 56%, transparent);
+  border-color: color-mix(in srgb, var(--color-border-strong) 44%, transparent);
+  box-shadow: 0 22px 48px rgba(8, 5, 15, 0.28);
+}
+
 .feedback-stack {
   position: fixed;
   top: 22px;
@@ -256,6 +285,10 @@ body::after {
 
 .page-frame {
   padding: 28px 0 48px;
+}
+
+.page-frame--immersive {
+  padding: 0;
 }
 
 .page-shell {
@@ -778,6 +811,16 @@ body::after {
 @media (max-width: 720px) {
   .app-shell {
     padding: 14px;
+  }
+
+  .app-nav--floating {
+    top: 12px;
+    left: 14px;
+    right: 14px;
+  }
+
+  .app-shell--immersive .feedback-stack {
+    top: 86px;
   }
 
   .feedback-stack {
