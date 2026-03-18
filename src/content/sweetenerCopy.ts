@@ -3,11 +3,11 @@ import type { SweetenerCopy } from './types';
 export const sweetenerCopy: SweetenerCopy = {
   eyebrow: 'sweetener',
   title: 'sweetener',
-  description: 'A drawer for gift cards that open with saved days.',
+  description: 'A drawer of little gifts that loosens ribbon by ribbon as saved days add up.',
   opensAt: 'tied until day {count}',
   stillWrapped: 'still wrapped',
   preparing: 'a little secret is being prepared...',
-  opened: 'unwrapped',
+  opened: 'opened softly',
   ownerEditTitleLabel: 'gift title',
   ownerEditTextLabel: 'gift note',
   ownerEditUrlLabel: 'gift link',

@@ -14,13 +14,13 @@ body::after {
 body::before {
   top: 72px;
   right: -48px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent-primary) 48%, transparent), transparent 68%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent-primary) 46%, transparent), transparent 68%);
 }
 
 body::after {
   bottom: 56px;
   left: -64px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent-secondary) 42%, transparent), transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent-fresh) 44%, transparent), transparent 70%);
 }
 
 .app-shell {
@@ -78,32 +78,105 @@ body::after {
 
 .main-nav,
 .status-bar,
-.page-shell {
+.page-shell,
+.debug-panel {
   width: min(100%, 1120px);
   margin: 0 auto;
 }
 
+.debug-panel {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border) 64%, transparent);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(var(--backdrop-blur));
+}
+
+.debug-panel summary {
+  cursor: pointer;
+  color: var(--color-status);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .main-nav {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 16px 18px;
-  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  padding: 16px 22px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-strong) 86%, transparent), color-mix(in srgb, var(--color-surface) 92%, transparent)),
+    radial-gradient(circle at top left, color-mix(in srgb, var(--color-highlight-soft) 26%, transparent), transparent 34%);
   border: 1px solid color-mix(in srgb, var(--color-border) calc(var(--border-opacity) * 100%), transparent);
   border-radius: var(--radius-shell);
   backdrop-filter: blur(var(--backdrop-blur));
   box-shadow: var(--shadow-soft);
 }
 
+.main-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--color-accent-primary) 10%, transparent), transparent 28%),
+    radial-gradient(circle at 90% 20%, color-mix(in srgb, var(--color-accent-secondary) 14%, transparent), transparent 22%);
+  pointer-events: none;
+}
+
 .logo-link {
   position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.05em;
 }
 
-.logo-link::after {
+.logo-link__mark {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 16px 16px 20px 20px;
+  background:
+    radial-gradient(circle at 50% 64%, rgba(255, 255, 255, 0.92) 0 22%, transparent 24%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-accent-primary) 78%, white), color-mix(in srgb, var(--color-accent-secondary) 62%, white));
+  box-shadow: var(--shadow-soft);
+}
+
+.logo-link__mark::before,
+.logo-link__mark::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  width: 8px;
+  height: 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, white 80%, var(--color-accent-primary) 20%);
+}
+
+.logo-link__mark::before {
+  left: 6px;
+  transform: rotate(-12deg);
+}
+
+.logo-link__mark::after {
+  right: 6px;
+  transform: rotate(12deg);
+}
+
+.logo-link__name {
+  position: relative;
+}
+
+.logo-link__name::after {
   content: '';
   position: absolute;
   left: 0;
@@ -116,6 +189,8 @@ body::after {
 }
 
 .nav-links {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -123,22 +198,30 @@ body::after {
   flex: 1;
 }
 
+.main-nav__aside {
+  position: relative;
+  z-index: 1;
+}
+
 .nav-link {
   position: relative;
-  padding: 10px 16px;
-  border-radius: var(--radius-pill);
+  padding: 10px 16px 12px;
+  border-radius: 999px 999px 22px 999px;
   color: var(--color-text-secondary);
   transition:
     transform var(--duration-fast) var(--ease-soft),
     color var(--duration-fast) var(--ease-soft),
-    background var(--duration-base) var(--ease-soft);
+    background var(--duration-base) var(--ease-soft),
+    box-shadow var(--duration-base) var(--ease-soft);
 }
 
 .nav-link:hover,
 .nav-link:focus-visible {
-  background: color-mix(in srgb, var(--color-highlight-soft) 88%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-highlight-soft) 88%, transparent), color-mix(in srgb, var(--color-surface) 70%, transparent));
   color: var(--color-text-primary);
   transform: var(--hover-lift);
+  box-shadow: var(--shadow-soft);
 }
 
 .nav-link:active {
@@ -147,16 +230,19 @@ body::after {
 
 .nav-link.is-active {
   color: var(--color-text-primary);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent-primary) 18%, transparent), color-mix(in srgb, var(--color-accent-secondary) 14%, transparent));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-border-strong) 72%, transparent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--color-accent-primary) 24%, transparent), color-mix(in srgb, var(--color-accent-secondary) 18%, transparent));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--color-border-strong) 72%, transparent),
+    0 10px 24px color-mix(in srgb, var(--color-accent-primary) 10%, transparent);
 }
 
 .status-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 16px;
-  padding: 12px 16px;
+  margin-top: 10px;
+  padding: 2px 0 0;
   color: var(--color-status);
 }
 
@@ -176,10 +262,13 @@ body::after {
   position: relative;
   overflow: hidden;
   padding: 28px;
-  background: color-mix(in srgb, var(--color-surface-strong) 90%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-strong) 92%, transparent), color-mix(in srgb, var(--color-surface) 90%, transparent)),
+    radial-gradient(circle at top right, color-mix(in srgb, var(--color-highlight-soft) 16%, transparent), transparent 28%);
   border: 1px solid color-mix(in srgb, var(--color-border) calc(var(--border-opacity) * 100%), transparent);
   border-radius: var(--radius-shell);
   box-shadow: var(--shadow-card);
+  animation: page-settle 620ms var(--ease-soft) both;
 }
 
 .page-shell::before {
@@ -187,8 +276,18 @@ body::after {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at top right, color-mix(in srgb, var(--color-highlight-soft) 30%, transparent), transparent 34%),
+    radial-gradient(circle at top right, color-mix(in srgb, var(--color-highlight-soft) 34%, transparent), transparent 34%),
     linear-gradient(180deg, color-mix(in srgb, var(--color-surface) 74%, transparent), transparent 54%);
+  pointer-events: none;
+}
+
+.page-shell::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: calc(var(--radius-shell) - 12px);
+  border: 1px solid color-mix(in srgb, rgba(255, 255, 255, 0.68) 70%, transparent);
+  opacity: 0.38;
   pointer-events: none;
 }
 
@@ -207,6 +306,13 @@ body::after {
 
 .page-shell__copy {
   max-width: 620px;
+}
+
+.page-shell__aside {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
 }
 
 .page-shell__eyebrow {
@@ -232,12 +338,14 @@ body::after {
 .page-shell__title {
   font-size: clamp(2.4rem, 6vw, 4.6rem);
   line-height: 0.95;
+  letter-spacing: -0.04em;
 }
 
 .page-shell__description {
   max-width: 34rem;
   margin-top: 16px;
   color: var(--color-text-secondary);
+  font-size: 1.02rem;
 }
 
 .page-shell__actions,
@@ -260,7 +368,9 @@ body::after {
   display: grid;
   gap: 12px;
   padding: 20px;
-  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-strong) 92%, transparent), color-mix(in srgb, var(--color-surface) 92%, transparent)),
+    radial-gradient(circle at top right, color-mix(in srgb, var(--color-highlight-soft) 18%, transparent), transparent 30%);
   border: 1px solid color-mix(in srgb, var(--color-border) 94%, transparent);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-soft);
@@ -274,8 +384,14 @@ body::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.24) 38%, transparent 56%);
-  opacity: 0;
+  background:
+    linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.24) 38%, transparent 56%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 18px,
+      color-mix(in srgb, var(--color-border) 8%, transparent) 18px 19px
+    );
+  opacity: 0.24;
   transform: translateX(-120%);
   pointer-events: none;
 }
@@ -294,50 +410,91 @@ body::after {
 
 .surface-card--gift {
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--color-highlight-soft) 54%, transparent), transparent 56%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-highlight-soft) 58%, transparent), transparent 56%),
+    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--color-accent-secondary) 16%, transparent), transparent 18%),
     color-mix(in srgb, var(--color-surface) 94%, transparent);
 }
 
 .surface-card--glow {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-highlight-soft) 28%, transparent), transparent 58%),
+    color-mix(in srgb, var(--color-surface) 92%, transparent);
   box-shadow: var(--shadow-soft), 0 0 0 1px color-mix(in srgb, var(--color-accent-primary) 18%, transparent), var(--shadow-glow);
 }
 
 .surface-card--panel {
-  background: color-mix(in srgb, var(--color-surface-strong) 88%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-strong) 92%, transparent), color-mix(in srgb, var(--color-surface) 90%, transparent));
 }
 
 .surface-card--locked {
-  opacity: 0.84;
+  opacity: 0.9;
+}
+
+.surface-card--locked::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  right: -26px;
+  width: 132px;
+  height: 18px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-accent-primary) 58%, white), color-mix(in srgb, var(--color-accent-secondary) 42%, white));
+  transform: rotate(26deg);
+  opacity: 0.5;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--color-accent-primary) 16%, transparent);
 }
 
 .soft-button {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  padding: 0 18px;
+  min-height: 48px;
+  padding: 0 20px;
   border: 1px solid color-mix(in srgb, var(--color-border-strong) 90%, transparent);
-  border-radius: var(--radius-pill);
+  border-radius: 999px 999px 26px 999px;
   color: var(--color-text-primary);
   cursor: pointer;
+  box-shadow: var(--shadow-soft);
   transition:
     transform var(--duration-fast) var(--ease-soft),
     box-shadow var(--duration-base) var(--ease-soft),
-    filter var(--duration-fast) var(--ease-soft);
+    filter var(--duration-fast) var(--ease-soft),
+    background var(--duration-base) var(--ease-soft);
+}
+
+.soft-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 18%, rgba(255, 255, 255, 0.36) 42%, transparent 62%);
+  opacity: 0;
+  transform: translateX(-140%);
+  pointer-events: none;
 }
 
 .soft-button--primary {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent-primary) 76%, white), color-mix(in srgb, var(--color-accent-secondary) 66%, white));
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--color-accent-primary) 78%, white), color-mix(in srgb, var(--color-accent-secondary) 66%, white));
 }
 
 .soft-button--secondary {
-  background: color-mix(in srgb, var(--color-highlight-soft) 72%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-highlight-soft) 72%, transparent), color-mix(in srgb, var(--color-surface-strong) 90%, transparent));
 }
 
 .soft-button:hover,
 .soft-button:focus-visible {
   transform: var(--hover-lift);
-  box-shadow: var(--shadow-soft), var(--shadow-glow);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  filter: saturate(1.04);
+}
+
+.soft-button:hover::before,
+.soft-button:focus-visible::before {
+  opacity: 1;
+  animation: shimmer 1.2s var(--ease-soft) both;
 }
 
 .soft-button:active {
@@ -393,7 +550,8 @@ body::after {
   padding: 0 14px;
   border: 1px solid color-mix(in srgb, var(--color-border) 95%, transparent);
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-surface-strong) 92%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-strong) 94%, transparent), color-mix(in srgb, var(--color-surface) 86%, transparent));
   color: var(--color-text-primary);
 }
 
@@ -402,7 +560,13 @@ body::after {
   padding: 12px 14px;
   border: 1px solid color-mix(in srgb, var(--color-border) 95%, transparent);
   border-radius: 22px;
-  background: color-mix(in srgb, var(--color-surface-strong) 92%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-strong) 94%, transparent), color-mix(in srgb, var(--color-surface) 90%, transparent)),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 24px,
+      color-mix(in srgb, var(--color-border) 10%, transparent) 24px 25px
+    );
   color: var(--color-text-primary);
   resize: vertical;
 }
@@ -423,14 +587,16 @@ body::after {
 }
 
 .ribbon-tag {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   width: fit-content;
-  padding: 8px 12px;
-  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  border-radius: 999px 999px 18px 999px;
   border: 1px solid color-mix(in srgb, var(--color-border) 95%, transparent);
-  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-strong) 88%, transparent), color-mix(in srgb, var(--color-surface) 86%, transparent));
   color: var(--color-text-primary);
   box-shadow: var(--shadow-soft);
 }
@@ -505,9 +671,20 @@ body::after {
   padding: 18px;
   border-radius: calc(var(--radius-card) + 6px);
   border: 1px solid color-mix(in srgb, var(--color-border) 95%, transparent);
-  background: color-mix(in srgb, var(--color-surface-strong) 88%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-strong) 92%, transparent), color-mix(in srgb, var(--color-surface) 88%, transparent));
   box-shadow: var(--shadow-soft);
   transition: transform var(--duration-fast) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft);
+}
+
+.record-shell::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: calc(var(--radius-card) + 2px);
+  border: 1px solid color-mix(in srgb, rgba(255, 255, 255, 0.48) 70%, transparent);
+  opacity: 0.32;
+  pointer-events: none;
 }
 
 .record-shell:hover {
@@ -521,7 +698,8 @@ body::after {
   place-items: center;
   min-height: 140px;
   border-radius: 24px;
-  background: color-mix(in srgb, var(--color-highlight-soft) 44%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-highlight-soft) 56%, transparent), color-mix(in srgb, var(--color-surface) 74%, transparent));
   overflow: hidden;
 }
 
@@ -558,6 +736,17 @@ body::after {
   }
   100% {
     transform: translateX(140%);
+  }
+}
+
+@keyframes page-settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

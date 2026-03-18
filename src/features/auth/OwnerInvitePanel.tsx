@@ -12,7 +12,7 @@ export function OwnerInvitePanel() {
   const { inviteCodes, createdCode, createInviteCode, setInviteCodeActive } = useOwnerInviteCodes();
 
   return (
-    <SurfaceCard variant="panel">
+    <SurfaceCard variant="panel" className="owner-invite-card">
       <RibbonTag tone="muted">{systemCopy.ownerInvite.title}</RibbonTag>
       <p>{systemCopy.ownerInvite.description}</p>
 

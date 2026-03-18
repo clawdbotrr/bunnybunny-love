@@ -2,8 +2,8 @@ import type { SystemCopy } from './types';
 
 export const systemCopy: SystemCopy = {
   welcomeHome: {
-    day: 'the ribbon falls',
-    midnight: 'the needle drops',
+    day: "a little gift box for today's spark",
+    midnight: 'a tiny record player for what still glows',
   },
   noRecordsYet: 'a blank tape waiting',
   visitorMode: 'just listening',
@@ -67,6 +67,7 @@ export const systemCopy: SystemCopy = {
     roleLabel: 'Auth role',
     entryLabel: 'Total entries',
     modeHint: 'day / midnight',
+    debugLabel: 'debug ribbon',
     sessionLabel: 'Session',
     sessionChecking: 'checking',
     sessionReady: 'ready',

@@ -7,11 +7,12 @@ interface PageShellProps {
   actions?: ReactNode;
   aside?: ReactNode;
   children?: ReactNode;
+  className?: string;
 }
 
-export function PageShell({ eyebrow, title, description, actions, aside, children }: PageShellProps) {
+export function PageShell({ eyebrow, title, description, actions, aside, children, className = '' }: PageShellProps) {
   return (
-    <section className="page-shell">
+    <section className={`page-shell ${className}`.trim()}>
       <div className="page-shell__intro">
         <div className="page-shell__copy">
           <p className="page-shell__eyebrow">{eyebrow}</p>

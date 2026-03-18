@@ -3,33 +3,35 @@
   --font-display: "Avenir Next", "Trebuchet MS", sans-serif;
   --font-script: "Snell Roundhand", "Brush Script MT", cursive;
 
-  --color-page-bg: #fff5ee;
-  --color-page-overlay: rgba(255, 219, 196, 0.52);
-  --color-surface: rgba(255, 251, 246, 0.82);
-  --color-surface-strong: rgba(255, 248, 242, 0.96);
-  --color-border: rgba(180, 113, 116, 0.22);
-  --color-border-strong: rgba(205, 146, 126, 0.34);
-  --color-accent-primary: #ef8faa;
-  --color-accent-secondary: #f2c873;
-  --color-highlight-soft: rgba(255, 215, 226, 0.76);
-  --color-text-primary: #6d4450;
-  --color-text-secondary: #966e73;
-  --color-status: #b18783;
+  --color-page-bg: #fff8f2;
+  --color-page-overlay: rgba(255, 224, 204, 0.56);
+  --color-surface: rgba(255, 252, 247, 0.84);
+  --color-surface-strong: rgba(255, 249, 243, 0.96);
+  --color-border: rgba(196, 132, 122, 0.22);
+  --color-border-strong: rgba(212, 152, 133, 0.34);
+  --color-accent-primary: #f39ab2;
+  --color-accent-secondary: #f3ca72;
+  --color-accent-fresh: #afdcc7;
+  --color-accent-sky: #bcd9ff;
+  --color-highlight-soft: rgba(255, 224, 232, 0.82);
+  --color-text-primary: #6f4550;
+  --color-text-secondary: #966d77;
+  --color-status: #b58a8e;
 
-  --radius-shell: 34px;
-  --radius-card: 28px;
+  --radius-shell: 38px;
+  --radius-card: 30px;
   --radius-pill: 999px;
-  --shadow-soft: 0 16px 38px rgba(214, 156, 140, 0.16);
-  --shadow-card: 0 26px 62px rgba(205, 138, 145, 0.18);
+  --shadow-soft: 0 18px 40px rgba(214, 159, 140, 0.16);
+  --shadow-card: 0 28px 68px rgba(207, 141, 151, 0.2);
   --shadow-glow: 0 0 0 rgba(239, 143, 170, 0);
-  --backdrop-blur: 18px;
+  --backdrop-blur: 20px;
   --border-opacity: 0.9;
   --glow-intensity: 0.12;
 
-  --duration-fast: 140ms;
-  --duration-base: 220ms;
-  --duration-breathe: 4.8s;
-  --duration-shimmer: 5.4s;
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --duration-breathe: 5.8s;
+  --duration-shimmer: 4.4s;
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --hover-lift: translateY(-4px);
   --active-press: translateY(1px) scale(0.99);
@@ -37,23 +39,25 @@
 
 :root[data-theme='midnight'] {
   color-scheme: dark;
-  --color-page-bg: #2f1e35;
-  --color-page-overlay: rgba(239, 125, 178, 0.18);
-  --color-surface: rgba(79, 46, 79, 0.62);
-  --color-surface-strong: rgba(94, 52, 87, 0.82);
-  --color-border: rgba(255, 208, 231, 0.18);
-  --color-border-strong: rgba(250, 190, 231, 0.32);
-  --color-accent-primary: #ff9bc6;
-  --color-accent-secondary: #ffd67c;
-  --color-highlight-soft: rgba(243, 179, 233, 0.24);
+  --color-page-bg: #281927;
+  --color-page-overlay: rgba(255, 148, 198, 0.18);
+  --color-surface: rgba(79, 45, 75, 0.64);
+  --color-surface-strong: rgba(98, 55, 91, 0.84);
+  --color-border: rgba(255, 211, 232, 0.18);
+  --color-border-strong: rgba(250, 194, 231, 0.34);
+  --color-accent-primary: #ff9dc9;
+  --color-accent-secondary: #ffd97d;
+  --color-accent-fresh: #8dd6cb;
+  --color-accent-sky: #98b7ff;
+  --color-highlight-soft: rgba(244, 184, 235, 0.26);
   --color-text-primary: #fff0f7;
-  --color-text-secondary: #f2cadf;
-  --color-status: #d7aec6;
+  --color-text-secondary: #f4cde1;
+  --color-status: #dcb4cb;
 
-  --shadow-soft: 0 18px 42px rgba(43, 19, 48, 0.32);
-  --shadow-card: 0 24px 70px rgba(20, 8, 26, 0.36);
-  --shadow-glow: 0 0 28px rgba(255, 170, 209, 0.28);
-  --glow-intensity: 0.32;
+  --shadow-soft: 0 20px 46px rgba(41, 18, 47, 0.34);
+  --shadow-card: 0 28px 78px rgba(18, 7, 24, 0.4);
+  --shadow-glow: 0 0 30px rgba(255, 175, 213, 0.3);
+  --glow-intensity: 0.34;
 }
 
 html {
@@ -62,8 +66,10 @@ html {
 
 body {
   background:
-    radial-gradient(circle at 18% 18%, var(--color-page-overlay), transparent 32%),
-    radial-gradient(circle at 82% 12%, rgba(255, 236, 182, 0.34), transparent 28%),
+    radial-gradient(circle at 14% 16%, var(--color-page-overlay), transparent 30%),
+    radial-gradient(circle at 78% 12%, color-mix(in srgb, var(--color-accent-secondary) 30%, transparent), transparent 26%),
+    radial-gradient(circle at 18% 82%, color-mix(in srgb, var(--color-accent-fresh) 22%, transparent), transparent 28%),
+    radial-gradient(circle at 88% 76%, color-mix(in srgb, var(--color-accent-sky) 18%, transparent), transparent 24%),
     linear-gradient(180deg, var(--color-page-bg) 0%, color-mix(in srgb, var(--color-page-bg) 88%, #fff8f4 12%) 100%);
   color: var(--color-text-primary);
   transition:

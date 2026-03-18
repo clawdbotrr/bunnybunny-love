@@ -14,27 +14,33 @@ export function AppLayout() {
   const authRole = useAppStore((state) => state.authRole);
   const totalEntries = useAppStore((state) => state.totalEntries);
   const isSessionChecking = useAppStore((state) => state.isSessionChecking);
+  const showDebugPanel = import.meta.env.DEV && authRole === 'owner';
 
   return (
     <div className={`app-shell theme-${themeMode}`}>
       <MainNav />
       <FeedbackStack />
 
-      <header className="status-bar" aria-label="Application status">
-        <span>
-          {systemCopy.statusBar.themeLabel}: {themeMode}
-        </span>
-        <span>
-          {systemCopy.statusBar.roleLabel}: {authRole}
-        </span>
-        <span>
-          {systemCopy.statusBar.entryLabel}: {totalEntries}
-        </span>
-        <span>
-          {systemCopy.statusBar.sessionLabel}:{' '}
-          {isSessionChecking ? systemCopy.statusBar.sessionChecking : systemCopy.statusBar.sessionReady}
-        </span>
-      </header>
+      {showDebugPanel ? (
+        <details className="debug-panel">
+          <summary>{systemCopy.statusBar.debugLabel}</summary>
+          <div className="status-bar" aria-label="Application status">
+            <span>
+              {systemCopy.statusBar.themeLabel}: {themeMode}
+            </span>
+            <span>
+              {systemCopy.statusBar.roleLabel}: {authRole}
+            </span>
+            <span>
+              {systemCopy.statusBar.entryLabel}: {totalEntries}
+            </span>
+            <span>
+              {systemCopy.statusBar.sessionLabel}:{' '}
+              {isSessionChecking ? systemCopy.statusBar.sessionChecking : systemCopy.statusBar.sessionReady}
+            </span>
+          </div>
+        </details>
+      ) : null}
 
       <main className="page-frame">
         <Outlet />

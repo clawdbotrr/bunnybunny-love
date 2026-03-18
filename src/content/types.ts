@@ -7,6 +7,29 @@ export interface SiteCopy {
     day: string;
     midnight: string;
   };
+  homeModeLabel: {
+    day: string;
+    midnight: string;
+  };
+  homeDescription: {
+    day: string;
+    midnight: string;
+  };
+  homeNotes: {
+    guestTitle: string;
+    guestBody: string;
+    memberTitle: string;
+    memberBody: string;
+    ownerTitle: string;
+    ownerBody: string;
+    dayTitle: string;
+    dayBody: string;
+    midnightTitle: string;
+    midnightBody: string;
+    magicLinkArrival: string;
+    passcodeArrival: string;
+    signOutLabel: string;
+  };
   globalHints: {
     softPrompt: string;
     visitorMode: string;
@@ -222,6 +245,7 @@ export interface SystemCopy {
     roleLabel: string;
     entryLabel: string;
     modeHint: string;
+    debugLabel: string;
     sessionLabel: string;
     sessionChecking: string;
     sessionReady: string;
