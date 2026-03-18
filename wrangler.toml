@@ -4,5 +4,5 @@ pages_build_output_dir = "dist"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "bunnybunny-love"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_name = "bunnybunny-love-db"
+database_id = "73d8625e-9208-44fe-ae73-4d5b340d123b"

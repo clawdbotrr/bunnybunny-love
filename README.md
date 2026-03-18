@@ -136,8 +136,8 @@ remain compatible with Cloudflare Pages Functions routing.
 `wrangler.toml` currently expects:
 
 - binding: `DB`
-- database name: `bunnybunny-love`
-- database id: `REPLACE_WITH_D1_DATABASE_ID`
+- database name: `bunnybunny-love-db`
+- database id: `73d8625e-9208-44fe-ae73-4d5b340d123b`
 
 ### Migration Order
 
